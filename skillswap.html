@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSwap - Troque Habilidades, Conquer Knowledge</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.2);
+        }
+        
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.5;
+            z-index: -1;
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/80 backdrop-blur-md z-50 border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 gradient-bg rounded-xl flex items-center justify-center">
+                    <i class="fas fa-sync-alt text-white"></i>
+                </div>
+                <span class="text-2xl font-bold gradient-text">SkillSwap</span>
+            </div>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#como-funciona" class="text-gray-600 hover:text-purple-600 transition">Como Funciona</a>
+                <a href="#features" class="text-gray-600 hover:text-purple-600 transition">Funcionalidades</a>
+                <a href="#depoimentos" class="text-gray-600 hover:text-purple-600 transition">Depoimentos</a>
+                <a href="#cta" class="gradient-bg text-white px-6 py-2 rounded-full font-semibold hover:opacity-90 transition">
+                    Começar Grátis
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 overflow-hidden">
+        <div class="blob w-96 h-96 bg-purple-300 top-0 -left-20"></div>
+        <div class="blob w-64 h-64 bg-blue-300 bottom-20 right-0"></div>
+        
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="inline-block px-4 py-2 bg-purple-100 text-purple-700 rounded-full text-sm font-medium mb-6">
+                    🎉 Agora com Sala Virtual Integrada
+                </span>
+                <h1 class="text-5xl md:text-6xl font-extrabold text-gray-900 mb-6 leading-tight">
+                    Aprenda algo novo.<br>
+                    <span class="gradient-text">Ensine o que sabe.</span>
+                </h1>
+                <p class="text-xl text-gray-600 mb-8">
+                    Conecte-se com pessoas que querem aprender o que você sabe, 
+                    e aprenda o que você sempre quis. Tudo através de trocas gratuitas.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#cta" class="gradient-bg text-white px-8 py-4 rounded-xl font-bold text-lg hover:opacity-90 transition shadow-lg">
+                        Começar Agora →
+                    </a>
+                    <a href="#como-funciona" class="bg-white text-gray-700 px-8 py-4 rounded-xl font-semibold text-lg border-2 border-gray-200 hover:border-purple-300 transition">
+                        <i class="fas fa-play-circle mr-2 text-purple-600"></i> Ver Demo
+                    </a>
+                </div>
+                
+                <div class="mt-12 flex items-center justify-center gap-8 text-gray-500">
+                    <div class="text-center">
+                        <p class="text-3xl font-bold text-gray-900">10K+</p>
+                        <p class="text-sm">Usuários</p>
+                    </div>
+                    <div class="w-px h-12 bg-gray-200"></div>
+                    <div class="text-center">
+                        <p class="text-3xl font-bold text-gray-900">500+</p>
+                        <p class="text-sm">Habilidades</p>
+                    </div>
+                    <div class="w-px h-12 bg-gray-200"></div>
+                    <div class="text-center">
+                        <p class="text-3xl font-bold text-gray-900">50K+</p>
+                        <p class="text-sm">Trocas Realizadas</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works -->
+    <section id="como-funciona" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Como Funciona?</h2>
+                <p class="text-xl text-gray-600">Em 3 passos simples você começa a trocar habilidades</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center card-hover bg-gray-50 rounded-3xl p-8">
+                    <div class="w-20 h-20 gradient-bg rounded-2xl flex items-center justify-center mx-auto mb-6 float">
+                        <i class="fas fa-search text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">1. Encontre sua Pareja</h3>
+                    <p class="text-gray-600">
+                        Nosso algoritmo inteligente encontra pessoas com habilidades complementares às suas. 
+                        Você ensina o que sabe e aprende o que quer.
+                    </p>
+                </div>
+                
+                <div class="text-center card-hover bg-gray-50 rounded-3xl p-8">
+                    <div class="w-20 h-20 gradient-bg rounded-2xl flex items-center justify-center mx-auto mb-6 float" style="animation-delay: 0.5s">
+                        <i class="fas fa-calendar-check text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">2. Agende uma Sessão</h3>
+                    <p class="text-gray-600">
+                        Escolha horários que funcionem para ambos. Nossa plataforma gerencia fusos horários 
+                        automaticamente e envia lembretes.
+                    </p>
+                </div>
+                
+                <div class="text-center card-hover bg-gray-50 rounded-3xl p-8">
+                    <div class="w-20 h-20 gradient-bg rounded-2xl flex items-center justify-center mx-auto mb-6 float" style="animation-delay: 1s">
+                        <i class="fas fa-video text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">3. Aprenda & Ensine</h3>
+                    <p class="text-gray-600">
+                        Conecte-se na nossa sala virtual com vídeo, compartilhamento de tela 
+                        e quadro branco colaborativo. Tudo em um só lugar!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="py-20 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Funcionalidades Incríveis</h2>
+                <p class="text-xl text-gray-600">Tudo que você precisa para uma experiência de aprendizado única</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-3xl p-8 shadow-md card-hover">
+                    <div class="flex items-start gap-4">
+                        <div class="w-14 h-14 bg-blue-100 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-brain text-2xl text-blue-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">🔄 Matching Inteligente</h3>
+                            <p class="text-gray-600">Algoritmo que aprende suas preferências e sugere as melhores trocas compatíveis automaticamente.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-3xl p-8 shadow-md card-hover">
+                    <div class="flex items-start gap-4">
+                        <div class="w-14 h-14 bg-purple-100 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-video text-2xl text-purple-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">📹 Sala de Aula Virtual</h3>
+                            <p class="text-gray-600">Videochamada, compartilhamento de tela e quadro branco colaborativo. Sem apps externos!</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-3xl p-8 shadow-md card-hover">
+                    <div class="flex items-start gap-4">
+                        <div class="w-14 h-14 bg-green-100 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-calendar-alt text-2xl text-green-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">📅 Agendamento Smart</h3>
+                            <p class="text-gray-600">Calendário inteligente com fuso horário automático e lembretes nunca perdidas.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-3xl p-8 shadow-md card-hover">
+                    <div class="flex items-start gap-4">
+                        <div class="w-14 h-14 bg-yellow-100 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-trophy text-2xl text-yellow-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">🏆 Gamificação</h3>
+                            <p class="text-gray-600">Badges, streaks de prática e perfis com avaliações para criar motivação e confiança.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-3xl p-8 shadow-md card-hover">
+                    <div class="flex items-start gap-4">
+                        <div class="w-14 h-14 bg-pink-100 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-comments text-2xl text-pink-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">💬 Chat Integrado</h3>
+                            <p class="text-gray-600">Mensagens, compartilhamento de arquivos e histórico de conversas por habilidade.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-3xl p-8 shadow-md card-hover">
+                    <div class="flex items-start gap-4">
+                        <div class="w-14 h-14 bg-red-100 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-shield-alt text-2xl text-red-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">🛡️ Comunidade Segura</h3>
+                            <p class="text-gray-600">Sistema de avaliações, moderação ativa e suporte para uma experiência segura.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="depoimentos" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">O que dizem nossos usuários</h2>
+                <p class="text-xl text-gray-600">Histórias reais de pessoas que já trocaram habilidades</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-3xl p-8 border border-purple-100">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-700 mb-6 italic">
+                        "Aprendi inglês fluency com uma professora americana, e em troca ensinei programação Python. Funcionou perfeitamente!"
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center text-white font-bold">C</div>
+                        <div>
+                            <p class="font-bold text-gray-900">Carlos Eduardo</p>
+                            <p class="text-sm text-gray-500">Trocou: Programação → Inglês</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-3xl p-8 border border-blue-100">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-700 mb-6 italic">
+                        "O matching foi perfeito! Encontrei alguém que queria aprender marketing digital e eu queria aprender violão. Uma troca justa!"
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center text-white font-bold">A</div>
+                        <div>
+                            <p class="font-bold text-gray-900">Ana Paula</p>
+                            <p class="text-sm text-gray-500">Trocou: Marketing → Violão</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-3xl p-8 border border-green-100">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-700 mb-6 italic">
+                        "A sala virtual é incrível! Não precisei instalar nada. Fiz minha primeira aula de japonês direto pelo navegador."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center text-white font-bold">M</div>
+                        <div>
+                            <p class="font-bold text-gray-900">Marcos Silva</p>
+                            <p class="text-sm text-gray-500">Trocou: Design → Japonês</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="cta" class="py-20 gradient-bg">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold text-white mb-4">Pronto para trocar habilidades?</h2>
+            <p class="text-xl text-purple-100 mb-8">
+                Junte-se a milhares de pessoas que estão aprendendo e ensinando juntos.
+            </p>
+            <div class="bg-white rounded-3xl p-8 max-w-md mx-auto shadow-2xl">
+                <form id="signup-form" class="space-y-4">
+                    <input type="text" placeholder="Seu nome" required 
+                        class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-purple-500 focus:outline-none transition">
+                    <input type="email" placeholder="Seu e-mail" required 
+                        class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-purple-500 focus:outline-none transition">
+                    <div class="text-left">
+                        <label class="block text-sm text-gray-600 mb-2">O que você pode ensinar?</label>
+                        <select class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-purple-500 focus:outline-none transition">
+                            <option>Selecione uma habilidade</option>
+                            <option>Programação</option>
+                            <option>Idiomas</option>
+                            <option>Música</option>
+                            <option>Design</option>
+                            <option>Marketing</option>
+                            <option>Outros</option>
+                        </select>
+                    </div>
+                    <div class="text-left">
+                        <label class="block text-sm text-gray-600 mb-2">O que você quer aprender?</label>
+                        <select class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-purple-500 focus:outline-none transition">
+                            <option>Selecione uma habilidade</option>
+                            <option>Programação</option>
+                            <option>Idiomas</option>
+                            <option>Música</option>
+                            <option>Design</option>
+                            <option>Marketing</option>
+                            <option>Outros</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full gradient-bg text-white py-4 rounded-xl font-bold text-lg hover:opacity-90 transition">
+                        Criar Conta Grátis →
+                    </button>
+                    <p class="text-xs text-gray-500">Sem cartão de crédito • 100% gratuito</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 gradient-bg rounded-xl flex items-center justify-center">
+                        <i class="fas fa-sync-alt text-white"></i>
+                    </div>
+                    <span class="text-2xl font-bold">SkillSwap</span>
+                </div>
+                <div class="flex gap-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram text-xl"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-twitter text-xl"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-linkedin text-xl"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-github text-xl"></i></a>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500">
+                <p>© 2026 SkillSwap. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Form handling
+        document.getElementById('signup-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Obrigado pelo interesse! Em uma versão completa, isso criaria sua conta e configuraria seu matching. 🚀');
+        });
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
